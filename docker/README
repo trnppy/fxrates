@@ -15,6 +15,9 @@ if [[ ! -e ~/storage/fxrates/fxrates.db ]]; then
     sqlite3 ~/storage/fxrates/fxrates.db < fxrates-schema.sql
 fi
 
+# create index
+sqlite3 ~/storage/fxrates/fxrates.db "CREATE INDEX IF NOT EXISTS idx_fx_currency_date ON exchange_rates(currency, date);"
+
 # update Dockerfile as necessary
 
 # update build as necessary
